@@ -88,7 +88,7 @@ begin
       'DEMO ONLY — ' || trim(p_receiver_name) || ', you have received a demo transfer notification for ETB ' || to_char(round(p_amount,2),'FM999999990.00') || '. No real money was transferred.');
   return v_transfer;
 end;
-$;
+$$;
 
 revoke all on function public.create_demo_transfer(text,text,numeric,text) from public, anon;
 grant execute on function public.create_demo_transfer(text,text,numeric,text) to authenticated;
