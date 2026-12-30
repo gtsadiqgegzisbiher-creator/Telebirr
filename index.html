@@ -17,7 +17,7 @@
 <p class="muted" id="phoneSubtitle">We will send a one-time code. Your demo account is created automatically the first time you join.</p>
 <form id="phoneForm"><label>Mobile number<div class="phone-input-wrap"><span>🇪🇹 +251</span><input id="loginPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9XXXXXXXX" maxlength="12" required></div></label>
 <label id="otpWrap" class="hidden">Verification code<input id="otpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" maxlength="6"></label>
-<button class="primary full" id="phoneSubmit" type="submit">Continue <span>→</span></button><button class="text-button hidden" id="changePhone" type="button">Change number</button><p id="phoneMessage" class="form-message" role="status"></p></form>
+<button class="primary full" id="phoneSubmit" type="submit">Continue with phone <span>→</span></button><button class="guest-button full" id="guestBtn" type="button">Continue as Guest <span>→</span></button><p class="guest-caption">Explore instantly. No phone number or OTP needed.</p><button class="text-button hidden" id="changePhone" type="button">Change number</button><p id="phoneMessage" class="form-message" role="status"></p></form>
 <p class="fine-print">Independent demo project. Not an official Ethio telecom or telebirr service. Demo credits have no cash value.</p>
 </section></main>
   <main id="appView" class="app-shell hidden">
@@ -28,8 +28,18 @@
         <div class="wallet-topline"><div><p class="eyebrow">MY WALLET</p><h3 id="homeGreeting">Hello 👋</h3><small id="balanceName">Demo User</small></div><span class="live-pill"><i></i> DEMO</span></div>
         <article class="balance-card wallet-main-card"><div class="balance-top"><span>AVAILABLE DEMO BALANCE</span><span class="wallet-chip">ETB</span></div><div class="balance-amount"><strong>∞</strong><span>ETB</span></div><p>Unlimited practice credits</p><div class="balance-footer"><span>Wallet account</span><strong id="walletPhone">•••• ••• •••</strong></div></article>
         <div class="wallet-actions"><button data-goto="send"><span class="action-round send-round">↗</span><b>Send</b></button><button data-goto="activity"><span class="action-round receive-round">↙</span><b>Receive</b></button><button data-goto="activity"><span class="action-round history-round">◷</span><b>History</b></button><button data-goto="services"><span class="action-round more-round">▦</span><b>More</b></button></div>
-        <div class="section-heading"><div><p class="eyebrow">SERVICES</p><h3>Explore services</h3></div></div><div class="service-grid"><button class="service-tile" data-goto="services"><span class="service-icon blue">▤</span><b>Airtime & bundles</b></button><button class="service-tile" data-goto="services"><span class="service-icon violet">▧</span><b>Pay bills</b></button><button class="service-tile" data-goto="services"><span class="service-icon orange">▣</span><b>QR payment</b></button><button class="service-tile" data-goto="services"><span class="service-icon green">♧</span><b>Support</b></button></div>
-        <div class="promo-strip"><div><span>EXPLORE MORE</span><b>Your digital services in one place</b><small>Browse the demo service centre</small></div><span class="promo-art">✦</span></div>
+        <div class="section-heading"><div><p class="eyebrow">SERVICES</p><h3>Explore services</h3></div></div><div class="service-grid home-service-grid">
+<button class="service-tile" data-goto="send"><span class="service-icon green">↗</span><b>Send</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">▣</span><b>Airtime</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">▤</span><b>Package</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">▦</span><b>Apps</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">◉</span><b>Financial service</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">▧</span><b>Pay with demo wallet</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">▣</span><b>Pay merchant</b></button>
+<button class="service-tile" data-goto="services"><span class="service-icon green">＋</span><b>Cash-in / Cash-out</b></button></div>
+        <div class="promo-strip"><div><span>TELEBIRR-INSPIRED DEMO</span><b>Discover your digital services</b><small>Practice safely with unlimited demo credits</small></div><span class="promo-art">✦</span></div>
+<div class="transaction-detail"><b>Transaction Detail</b><button data-goto="activity" aria-label="View transaction details">›</button></div>
+<button class="scan-demo" data-goto="services"><span>▣</span> Scan <small>DEMO PREVIEW</small></button>
 
         <div class="section-heading"><div><p class="eyebrow">LATEST UPDATES</p><h3>Recent activity</h3></div><button class="text-button" data-goto="activity">View all →</button></div><div id="recentList" class="activity-list"><div class="empty-state">Your demo activity will appear here.</div></div>
       </section>
