@@ -39,7 +39,6 @@ alter table public.demo_notifications enable row level security;
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert on public.demo_transfers to authenticated;
 grant select, insert, update on public.demo_notifications to authenticated;
-grant execute on function public.create_demo_transfer(text,text,numeric,text) to authenticated;
 
 drop policy if exists "profiles are visible to signed-in users" on public.profiles;
 create policy "profiles are visible to signed-in users" on public.profiles for select to authenticated using (true);
@@ -89,7 +88,10 @@ begin
       'DEMO ONLY — ' || trim(p_receiver_name) || ', you have received a demo transfer notification for ETB ' || to_char(round(p_amount,2),'FM999999990.00') || '. No real money was transferred.');
   return v_transfer;
 end;
-$$;
+$;
+
+revoke all on function public.create_demo_transfer(text,text,numeric,text) from public, anon;
+grant execute on function public.create_demo_transfer(text,text,numeric,text) to authenticated;
 
 -- Required because new public tables are not automatically exposed through the Data API.
 grant usage on schema public to authenticated;
