@@ -5,7 +5,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null default 'Demo User',
-  phone text not null unique,
+  phone text unique,
   created_at timestamptz not null default now()
 );
 create table if not exists public.demo_transfers (
