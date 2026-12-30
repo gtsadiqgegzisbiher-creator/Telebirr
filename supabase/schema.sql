@@ -8,6 +8,8 @@ create table if not exists public.profiles (
   phone text unique,
   created_at timestamptz not null default now()
 );
+-- Guest profiles do not have a phone number.
+alter table public.profiles alter column phone drop not null;
 create table if not exists public.demo_transfers (
   id uuid primary key default gen_random_uuid(),
   sender_id uuid not null references public.profiles(id) on delete cascade,
