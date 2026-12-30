@@ -18,7 +18,6 @@ An independent, Telebirr-inspired Ethiopian super-app learning project built wit
 2. Open **SQL Editor** and run the complete contents of `supabase/schema.sql`.
 3. In **Project Settings → API**, copy the Project URL and the publishable key (or legacy anon key).
 4. Copy `config.example.js` to `config.js` (or edit `config.js`) and add those two public values.
-5. In `index.html`, add `<script src="config.js"></script>` immediately before the module script `app.js`.
 6. In Supabase Authentication settings, configure your local and deployed site URLs. For the demo, turn off email confirmation if you want immediate account creation, or keep it on and confirm each account.
 
 **Never put a Supabase service_role/secret key in browser code.**
