@@ -37,8 +37,8 @@ alter table public.demo_transfers enable row level security;
 alter table public.demo_notifications enable row level security;
 
 grant select, insert, update on public.profiles to authenticated;
-grant select on public.demo_transfers to authenticated;
-grant select on public.demo_notifications to authenticated;
+grant select, insert on public.demo_transfers to authenticated;
+grant select, insert, update on public.demo_notifications to authenticated;
 grant execute on function public.create_demo_transfer(text,text,numeric,text) to authenticated;
 
 drop policy if exists "profiles are visible to signed-in users" on public.profiles;
@@ -48,8 +48,12 @@ create policy "users can create own profile" on public.profiles for insert to au
 drop policy if exists "users can update own profile" on public.profiles;
 create policy "users can update own profile" on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 
+drop policy if exists "sender can create demo transfers" on public.demo_transfers;
+create policy "sender can create demo transfers" on public.demo_transfers for insert to authenticated with check ((select auth.uid()) = sender_id);
 drop policy if exists "participants can read demo transfers" on public.demo_transfers;
 create policy "participants can read demo transfers" on public.demo_transfers for select to authenticated using ((select auth.uid()) = sender_id or (select auth.uid()) = receiver_id);
+drop policy if exists "sender can create recipient demo notification" on public.demo_notifications;
+create policy "sender can create recipient demo notification" on public.demo_notifications for insert to authenticated with check ((select auth.uid()) = actor_id);
 drop policy if exists "recipients can read their demo notifications" on public.demo_notifications;
 create policy "recipients can read their demo notifications" on public.demo_notifications for select to authenticated using ((select auth.uid()) = recipient_id);
 drop policy if exists "recipients can mark notifications read" on public.demo_notifications;
