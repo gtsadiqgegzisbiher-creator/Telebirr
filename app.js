@@ -1,6 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
 const URL=window.TELEBIRR_SUPABASE_URL||"",KEY=window.TELEBIRR_SUPABASE_ANON_KEY||"";
-const hasConfig=URL.startsWith("https://")&&!URL.includes("YOUR-")&&KEY&&!KEY.includes("YOUR_");\nconst supabase=hasConfig?createClient(URL,KEY):null;
+const hasConfig=URL.startsWith("https://")&&!URL.includes("YOUR-")&&KEY&&!KEY.includes("YOUR_");
+const supabase=hasConfig?createClient(URL,KEY):null;
 let user=null,profile=null,otpSent=false,phone="",channel=null,localGuest=false,localTransfers=[];
 const $=id=>document.getElementById(id);
 const msg=(id,text,ok=false)=>{const e=$(id);e.textContent=text;e.className="form-message"+(ok?" success":"");};
